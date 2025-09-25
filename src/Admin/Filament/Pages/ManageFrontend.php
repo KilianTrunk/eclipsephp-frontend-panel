@@ -5,31 +5,32 @@ namespace Eclipse\Frontend\Admin\Filament\Pages;
 use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Eclipse\Common\CommonPlugin;
 use Eclipse\Frontend\Settings\FrontendSettings;
-use Filament\Forms\Components;
-use Filament\Forms\Form;
+use Filament\Forms\Components\Toggle;
 use Filament\Pages\SettingsPage;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 
 class ManageFrontend extends SettingsPage
 {
     use HasPageShield;
 
-    protected static ?string $navigationIcon = 'heroicon-o-building-storefront';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-building-storefront';
 
     protected static string $settings = FrontendSettings::class;
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Components\Section::make('User access')->schema([
-                    Components\Toggle::make('guest_access')
+        return $schema
+            ->components([
+                Section::make('User access')->schema([
+                    Toggle::make('guest_access')
                         ->label('Enable guest access')
                         ->helperText('If enabled, users will not be required to login to access the frontend.'),
-                    Components\Toggle::make('enable_logins')
+                    Toggle::make('enable_logins')
                         ->label('Enable user logins')
                         ->helperText('If enabled, users will be able to login and manage their user account.'),
-                    Components\Toggle::make('allow_registration')
+                    Toggle::make('allow_registration')
                         ->label('Allow user registrations')
                         ->helperText('Allow new users to register on this site.'),
                 ]),
