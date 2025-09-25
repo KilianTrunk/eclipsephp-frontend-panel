@@ -45,26 +45,12 @@
         "php": "^8.3",
         "bezhansalleh/filament-shield": "^4.0",
         "datalinx/php-utils": "^2.5",
-        "eclipsephp/common": "dev-f4@dev",
-        "eclipsephp/core": "dev-f4@dev",
+        "eclipsephp/common": "dev-main",
+        "eclipsephp/core": "dev-main",
         "filament/filament": "^4.0",
         "laravel/framework": "^12.0",
         "spatie/laravel-package-tools": "^1.19"
     },
-    "repositories": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/KilianTrunk/eclipsephp-common.git"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/KilianTrunk/eclipsephp-core.git"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/KilianTrunk/eclipsephp-world-plugin.git"
-        }
-      ],
     "require-dev": {
         "laravel/pint": "^1.21",
         "orchestra/testbench": "^10.1",
